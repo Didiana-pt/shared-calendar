@@ -562,3 +562,15 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; 
   .popover-layer.centered { place-items: end stretch; padding: 0; }
   .popover-layer.centered .popover { width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; }
 }
+
+/* iPhone home-screen app: keep clear of the notch and home indicator */
+@supports (padding: env(safe-area-inset-top)) {
+  .toolbar { padding-top: max(8px, env(safe-area-inset-top)); }
+  .sidebar { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .list-view { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .modal-foot { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+/* iOS zooms into inputs smaller than 16px */
+@media (max-width: 760px) {
+  input:not([type='checkbox']):not([type='radio']), select, textarea { font-size: 16px; }
+}

@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:db": "bash supabase/tests/run.sh",
     "test:e2e": "node scripts/e2e.mjs",
-    "db:start": "supabase start -x studio,imgproxy,storage-api,logflare,vector,supavisor"
+    "db:start": "npx supabase@latest start -x studio,imgproxy,storage-api,logflare,vector,supavisor"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",
@@ -23,7 +23,6 @@
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^6.3.1",
-    "supabase": "^3.7.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
